@@ -1,0 +1,147 @@
+:root {
+    --tt-paper: rgb(36 35 34);
+    --tt-ink: rgb(255 255 255);
+    --tt-ink-soft: rgb(255 255 255 / 68%);
+    --tt-green: rgb(52 99 48);
+    --tt-green-light: rgb(119 158 111);
+    --tt-cream: rgb(244 240 232);
+    --tt-error: rgb(210 118 88);
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; margin: 0; }
+
+body {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    background:
+        radial-gradient(circle at 88% 12%, rgb(52 99 48 / 24%), transparent 27%),
+        var(--tt-paper);
+    color: var(--tt-ink);
+    font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.4;
+    padding: 36px;
+}
+
+a { color: inherit; }
+
+.pantalla-registro { width: min(100%, 760px); }
+
+.tarjeta-registro {
+    display: grid;
+    grid-template-columns: minmax(150px, .65fr) minmax(0, 1fr);
+    gap: 42px;
+    padding: 42px;
+    background: var(--tt-cream);
+    color: var(--tt-paper);
+    box-shadow: 18px 18px 0 rgb(52 99 48 / 42%);
+}
+
+.logo_3T {
+    align-self: start;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--tt-green);
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo_3T .v {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 2px solid var(--tt-green);
+    border-radius: 50%;
+    font-size: 15px;
+    letter-spacing: -.08em;
+}
+
+.nombre-registro { display: grid; font-size: 12px; letter-spacing: .08em; line-height: 1.05; }
+
+.encabezado-registro { grid-column: 2; }
+
+.etiqueta-registro {
+    margin: 0 0 13px;
+    color: var(--tt-green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.encabezado-registro h1 {
+    margin: 0;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    line-height: .9;
+    text-transform: uppercase;
+}
+
+.encabezado-registro p:last-child { margin: 16px 0 0; color: rgb(36 35 34 / 68%); font-size: 14px; }
+
+.formulario-registro { grid-column: 2; display: grid; gap: 15px; }
+
+.campo-registro { display: grid; gap: 6px; }
+
+.campo-registro label { color: rgb(36 35 34 / 72%); font-size: 12px; font-weight: 700; }
+
+.campo-registro input {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid rgb(36 35 34 / 24%);
+    border-radius: 0;
+    background: rgb(255 255 255 / 55%);
+    color: var(--tt-paper);
+    font: inherit;
+    padding: 10px 12px;
+    outline: 0;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.campo-registro input:focus {
+    border-color: var(--tt-green);
+    background: rgb(255 255 255 / 88%);
+    box-shadow: 0 0 0 3px rgb(52 99 48 / 20%);
+}
+
+.boton-registro {
+    min-height: 47px;
+    margin-top: 5px;
+    border: 1px solid var(--tt-green);
+    border-radius: 0;
+    background: var(--tt-green);
+    color: var(--tt-ink);
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.boton-registro:hover,
+.boton-registro:focus-visible { background: rgb(67 121 61); }
+
+.boton-registro:active { transform: translateY(1px); }
+
+.ayuda-registro { grid-column: 2; margin: 0; color: rgb(36 35 34 / 68%); font-size: 13px; }
+.ayuda-registro a { color: var(--tt-green); font-weight: 800; }
+
+@media (max-width: 680px) {
+    body { padding: 20px; }
+    .tarjeta-registro { display: flex; flex-direction: column; gap: 26px; padding: 30px 24px; box-shadow: 10px 10px 0 rgb(52 99 48 / 42%); }
+    .encabezado-registro, .formulario-registro, .ayuda-registro { width: 100%; }
+    .encabezado-registro h1 { font-size: clamp(48px, 16vw, 70px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
