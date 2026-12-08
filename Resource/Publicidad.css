@@ -1,0 +1,507 @@
+/* Fondo general de la página, con la paleta acordada para el complejo. */
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: rgb(36 35 34);
+}
+#tercer-tiempo-view {
+    --tt-ink: rgb(255 255 255);
+    --tt-paper: rgb(36 35 34);
+    --tt-green: rgb(52 99 48);
+    --tt-rule: rgb(255 255 255 / 28%);
+    color: var(--tt-ink);
+    background: var(--tt-paper);
+    font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.35;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  #tercer-tiempo-view * {
+    box-sizing: border-box;
+  }
+
+  #tercer-tiempo-view a {
+    color: inherit;
+  }
+
+  #tercer-tiempo-view .tt-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 36px;
+  }
+
+  /* Encabezado: marca inventada y navegación hacia las secciones de la vista. */
+  #tercer-tiempo-view .tt-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "brand nav";
+    align-items: center;
+    gap: clamp(16px, 3vw, 36px);
+    min-height: 82px;
+    border-bottom: 1px solid var(--tt-rule);
+  }
+
+  #tercer-tiempo-view .tt-brand {
+    grid-area: brand;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  #tercer-tiempo-view .tt-monogram {
+    display: inline-block;
+    color: var(--tt-green);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    transform-origin: center;
+    animation: tt-logo-bounce 1.8s ease-in-out infinite;
+  }
+
+  /* El monograma rebota y gira suavemente en un ciclo continuo, como una pelota en juego. */
+  @keyframes tt-logo-bounce {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    22% { transform: translateY(-5px) rotate(-12deg); }
+    48% { transform: translateY(0) rotate(0); }
+    72% { transform: translateY(-3px) rotate(9deg); }
+  }
+
+  #tercer-tiempo-view .tt-wordmark {
+    display: grid;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    line-height: 1.05;
+  }
+
+  #tercer-tiempo-view .tt-nav {
+    grid-area: nav;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(16px, 3vw, 36px);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  #tercer-tiempo-view .tt-nav a {
+    text-decoration: none;
+  }
+
+  #tercer-tiempo-view .tt-nav .tt-login {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    border: 1px solid var(--tt-green);
+    background: var(--tt-green);
+    color: rgb(255 255 255);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: font-weight 140ms ease;
+  }
+
+  #tercer-tiempo-view .tt-nav .tt-login:hover,
+  #tercer-tiempo-view .tt-nav .tt-login:focus-visible {
+    color: rgb(255 255 255);
+    font-weight: 900;
+  }
+
+  #tercer-tiempo-view .tt-nav .tt-register {
+    color: var(--tt-ink);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  #tercer-tiempo-view .tt-nav .tt-register:hover,
+  #tercer-tiempo-view .tt-nav .tt-register:focus-visible {
+    color: var(--tt-green);
+  }
+
+  /* Botón superior de acceso a cuentas, destacado con el verde acordado. */
+  /* Presentación principal: titular editorial junto al número real de canchas. */
+  #tercer-tiempo-view .tt-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(250px, 0.9fr);
+    gap: clamp(24px, 5vw, 54px);
+    align-items: stretch;
+    padding: clamp(48px, 7vw, 86px) 0 48px;
+  }
+
+  #tercer-tiempo-view .tt-kicker {
+    margin: 0 0 22px;
+    color: var(--tt-green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  #tercer-tiempo-view .tt-hero h1 {
+    max-width: 720px;
+    margin: 0;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-size: clamp(48px, 8.5vw, 104px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.88;
+  }
+
+  #tercer-tiempo-view .tt-hero h1 span {
+    color: var(--tt-green);
+  }
+
+  #tercer-tiempo-view .tt-intro {
+    max-width: 440px;
+    margin: 22px 0 0;
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 1.5;
+  }
+
+  #tercer-tiempo-view .tt-count {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 320px;
+    padding: 24px;
+    overflow: hidden;
+    background: var(--tt-green);
+    color: var(--tt-ink);
+  }
+
+  /* Líneas de cancha sutiles convierten el número de canchas en el gesto visual de la portada. */
+  #tercer-tiempo-view .tt-count::before {
+    position: absolute;
+    z-index: -1;
+    inset: 18px;
+    border: 1px solid rgb(255 255 255 / 68%);
+    background:
+      linear-gradient(90deg, transparent calc(50% - 0.5px), rgb(255 255 255 / 55%) 50%, transparent calc(50% + 0.5px)),
+      radial-gradient(circle at center, transparent 45px, rgb(255 255 255 / 55%) 46px 47px, transparent 48px);
+    content: "";
+  }
+
+  #tercer-tiempo-view .tt-count-number {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0;
+    color: var(--tt-ink);
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-size: clamp(132px, 19vw, 218px);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.75;
+  }
+
+  #tercer-tiempo-view .tt-count-label {
+    max-width: 250px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  /* Franja de información: composición con líneas finas, sin datos promocionales inventados. */
+  #tercer-tiempo-view .tt-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.35fr;
+    border-top: 1px solid var(--tt-rule);
+    border-bottom: 1px solid var(--tt-rule);
+  }
+
+  #tercer-tiempo-view .tt-info-item {
+    min-height: 110px;
+    padding: 22px 24px 22px 0;
+  }
+
+  #tercer-tiempo-view .tt-info-item + .tt-info-item {
+    padding-left: 24px;
+    border-left: 1px solid var(--tt-rule);
+  }
+
+  #tercer-tiempo-view .tt-info-label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--tt-ink);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  #tercer-tiempo-view .tt-info-value {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  /* Sección de canchas: resume las dos opciones y cuántas hay de cada tipo. */
+  #tercer-tiempo-view .tt-courts {
+    padding: 72px 0 78px;
+  }
+
+  #tercer-tiempo-view .tt-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+  }
+
+  #tercer-tiempo-view .tt-section-heading h2 {
+    max-width: 520px;
+    margin: 0;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  #tercer-tiempo-view .tt-section-heading p {
+    max-width: 250px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  #tercer-tiempo-view .tt-court-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--tt-rule);
+  }
+
+  #tercer-tiempo-view .tt-court {
+    min-height: 154px;
+    padding: 22px 20px 18px 0;
+  }
+
+  #tercer-tiempo-view .tt-court + .tt-court {
+    padding-left: 20px;
+    border-left: 1px solid var(--tt-rule);
+  }
+
+  #tercer-tiempo-view .tt-court-number {
+    color: var(--tt-green);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  #tercer-tiempo-view .tt-court h3 {
+    margin: 26px 0 0;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  #tercer-tiempo-view .tt-court-detail {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* Bloque de horarios: el horario solicitado es el foco visual de la publicidad. */
+  #tercer-tiempo-view .tt-hours {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: end;
+    gap: 28px;
+    padding: clamp(30px, 5vw, 58px) 0;
+    border-top: 1px solid var(--tt-rule);
+    border-bottom: 1px solid var(--tt-rule);
+    background: var(--tt-paper);
+    color: var(--tt-ink);
+  }
+
+  #tercer-tiempo-view .tt-hours-copy p {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  #tercer-tiempo-view .tt-hours-copy h2 {
+    max-width: 320px;
+    margin: 0;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+
+  #tercer-tiempo-view .tt-hours-range {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    gap: 14px;
+    padding-bottom: 0;
+    font-size: clamp(32px, 6.5vw, 76px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  #tercer-tiempo-view .tt-hours-range span:nth-child(2) {
+    font-size: 0.6em;
+    letter-spacing: 0;
+  }
+
+  /* Los horarios se destacan en verde sin recuadros detrás de los números. */
+  #tercer-tiempo-view .tt-hours-range span:first-child,
+  #tercer-tiempo-view .tt-hours-range span:last-child {
+    color: var(--tt-green);
+  }
+
+  #tercer-tiempo-view .tt-hours-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* En pantallas angostas, se apilan las columnas y se conserva el orden de lectura. */
+  @media (max-width: 650px) {
+    #tercer-tiempo-view .tt-shell {
+      padding: 0 22px;
+    }
+
+    #tercer-tiempo-view .tt-header {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "brand"
+        "nav";
+      gap: 14px 12px;
+      min-height: 0;
+      padding: 14px 0;
+    }
+
+    #tercer-tiempo-view .tt-nav {
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    #tercer-tiempo-view .tt-hero {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 62px 0 42px;
+    }
+
+    #tercer-tiempo-view .tt-count {
+      min-height: 220px;
+      padding: 20px;
+    }
+
+    #tercer-tiempo-view .tt-count-number {
+      font-size: 142px;
+    }
+
+    #tercer-tiempo-view .tt-count-label {
+      max-width: 190px;
+    }
+
+    #tercer-tiempo-view .tt-info {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    #tercer-tiempo-view .tt-info-item {
+      min-height: 96px;
+    }
+
+    #tercer-tiempo-view .tt-info-item:nth-child(3) {
+      grid-column: 1 / -1;
+      padding-left: 0;
+      border-top: 1px solid var(--tt-rule);
+      border-left: 0;
+    }
+
+    #tercer-tiempo-view .tt-courts {
+      padding: 56px 0;
+    }
+
+    #tercer-tiempo-view .tt-section-heading {
+      align-items: start;
+      flex-direction: column;
+    }
+
+    #tercer-tiempo-view .tt-court-grid {
+      grid-template-columns: 1fr;
+    }
+
+    #tercer-tiempo-view .tt-court,
+    #tercer-tiempo-view .tt-court + .tt-court {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      min-height: 0;
+      padding: 18px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--tt-rule);
+    }
+
+    #tercer-tiempo-view .tt-court h3 {
+      margin: 0;
+    }
+
+    #tercer-tiempo-view .tt-hours {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      padding: 28px 0 32px;
+    }
+
+    #tercer-tiempo-view .tt-hours-range {
+      font-size: clamp(38px, 12vw, 64px);
+    }
+
+  }
+
+  @media (max-width: 390px) {
+    #tercer-tiempo-view .tt-shell {
+      padding: 0 16px;
+    }
+
+    #tercer-tiempo-view .tt-brand {
+      gap: 8px;
+    }
+
+    #tercer-tiempo-view .tt-wordmark {
+      font-size: 10px;
+    }
+
+    #tercer-tiempo-view .tt-nav {
+      gap: 10px;
+      font-size: 11px;
+    }
+
+    #tercer-tiempo-view .tt-hours-range {
+      font-size: 34px;
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #tercer-tiempo-view .tt-monogram {
+      animation: none;
+    }
+  }
+  /* El enlace de la sección visible queda señalado con el verde de la marca. */
+  #tercer-tiempo-view .tt-nav a[aria-current="location"] {
+    color: var(--tt-green);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
