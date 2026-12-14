@@ -15,28 +15,53 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Valida las claves forÃ¡neas; el precio se toma del turno en la base.
-$id_usuario = filter_var($_POST['id_usuario'] ?? null, FILTER_VALIDATE_INT);
-$id_turno = filter_var($_POST['id_turno'] ?? null, FILTER_VALIDATE_INT);
-$id_metodo_de_pago = filter_var($_POST['id_metodo_de_pago'] ?? null, FILTER_VALIDATE_INT);
-$turno = $id_turno ? Turno::obtenerPorId($id_turno) : null;
-if (!$id_usuario || !Usuario::obtenerPorId($id_usuario) || !$turno || !$id_metodo_de_pago || !MetodoDePago::obtenerPorId($id_metodo_de_pago)) {
+$idUsuario = (int) ($_POST['id_usuario'] ?? 0);
+$idTurno = (int) ($_POST['id_turno'] ?? 0);
+$idMetodoPago = (int) ($_POST['id_metodo_de_pago'] ?? 0);
+
+if (
+    $idUsuario <= 0 ||
+    $idTurno <= 0 ||
+    $idMetodoPago <= 0
+) {
+    header('Location: crearReserva.php?resultado=error');
+    exit;
+}
+
+$usuario = Usuario::obtenerPorId($idUsuario);
+$turno = Turno::obtenerPorId($idTurno);
+$metodoDePago = MetodoDePago::obtenerPorId($idMetodoPago);
+
+if (
+    $usuario === null ||
+    $turno === null ||
+    $metodoDePago === null
+) {
     header('Location: crearReserva.php?resultado=error');
     exit;
 }
 
 // Confirma que el turno siga libre para no aceptar una selecciÃ³n desactualizada.
 $turnosDisponibles = Turno::obtenerDisponibles();
-$idsDisponibles = array_map(function ($turno) { return (int) $turno->id_turno; }, $turnosDisponibles);
-if (!in_array((int) $id_turno, $idsDisponibles, true)) {
+$turnoDisponible = false;
+
+foreach ($turnosDisponibles as $turno) {
+    if ((int) $turno->id_turno === $idTurno) {
+        $turnoDisponible = true;
+        break;
+    }
+}
+
+if (!$turnoDisponible) {
     header('Location: crearReserva.php?resultado=turno_ocupado');
     exit;
 }
 
 // Asigna los datos validados y crea la reserva en estado confirmada.
 $reserva = new Reserva();
-$reserva->id_usuario = $id_usuario;
-$reserva->id_turno = $id_turno;
-$reserva->id_metodo_de_pago = $id_metodo_de_pago;
+$reserva->id_usuario = $idUsuario;
+$reserva->id_turno = $idTurno;
+$reserva->id_metodo_de_pago = $idMetodoPago;
 $reserva->estado = 'Confirmada';
 $resultado = $reserva->crear();
 

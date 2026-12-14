@@ -1,15 +1,20 @@
 <?php
-// Carga la cabecera compartida y nombra la acción de alta.
+
+// Define el título y carga la cabecera.
 $tituloPagina = 'Crear turno · Tercer Tiempo';
 require __DIR__ . '/../Partials/cabecera.php';
 
-$resultado = $_GET['resultado'] ?? null;
-$tieneErrorResultado = $resultado !== null && in_array($resultado, ['error', 'superpuesto'], true);
-$mensajeResultado = $resultado === 'superpuesto'
-    ? 'Ese horario se superpone con otro turno de la misma cancha.'
-    : 'No se pudo crear el turno. Revisá la fecha y el rango horario.';
+$resultado = $_GET['resultado'] ?? '';
 
-$sinCanchas = count($canchas) === 0;
+if ($resultado === 'superpuesto') {
+    $mensajeResultado = 'Ese horario se superpone con otro turno de la misma cancha.';
+} elseif ($resultado === 'error') {
+    $mensajeResultado = 'No se pudo crear el turno. Revisá la fecha y el rango horario.';
+}
+
+$tieneErrorResultado = $resultado === 'error' || $resultado === 'superpuesto';
+
+$sinCanchas = empty($canchas);
 $fechaMinima = date('Y-m-d');
 ?>
 

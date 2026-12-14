@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !validarTokenCSRF($_POST['token_csr
 
 // Valida el nombre permitido por la columna tipo.
 $tipo = trim($_POST['tipo'] ?? '');
-if ($tipo === '' || mb_strlen($tipo) > 255) {
+if ($tipo === '') {
     header('Location: crearMetodoDePago.php?resultado=error');
     exit;
 }

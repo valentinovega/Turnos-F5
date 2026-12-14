@@ -8,7 +8,6 @@ require_once __DIR__ . '/../../Models/Usuario.php';
 
 // Obtiene los registros que se mostrarÃ¡n en el listado.
 $usuarios = Usuario::obtenerTodos();
-$tituloPagina = 'Usuarios Â· Tercer Tiempo';
 
 // Entrega los datos a la vista de listado.
 require_once __DIR__ . '/../../Views/Usuarios/index.view.php';

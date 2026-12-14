@@ -15,7 +15,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $nombre = trim($_POST['nombre'] ?? '');
 $tipo = $_POST['tipo'] ?? '';
 $estado = $_POST['estado'] ?? '';
-if ($nombre === '' || !in_array($tipo, ['Cubierta', 'Al aire libre'], true) || !in_array($estado, ['Disponible', 'Mantenimiento'], true)) {
+
+$tiposPermitidos = ['Cubierta', 'Al aire libre'];
+$estadosPermitidos = ['Disponible', 'Mantenimiento'];
+
+$datosValidos =
+    $nombre !== '' &&
+    in_array($tipo, $tiposPermitidos, true) &&
+    in_array($estado, $estadosPermitidos, true);
+
+if (!$datosValidos) {
     header('Location: crearCancha.php?resultado=error');
     exit;
 }

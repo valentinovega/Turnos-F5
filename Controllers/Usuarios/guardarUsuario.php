@@ -16,10 +16,30 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $nombre = trim($_POST['nombre'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
-$id_rol = filter_var($_POST['id_rol'] ?? null, FILTER_VALIDATE_INT);
-// Comprueba ademÃ¡s que el formulario solo pueda crear cuentas Cliente.
-$rol = $id_rol ? Rol::obtenerPorId($id_rol) : null;
-if ($nombre === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 8 || !$rol || strcasecmp(trim($rol->nombre), 'Cliente') !== 0) {
+$idRol = (int) ($_POST['id_rol'] ?? 0);
+
+$rol = Rol::obtenerPorId($idRol);
+
+$nombreValido =
+    $nombre !== '';
+
+$emailValido =
+    filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
+
+$passwordValida =
+    strlen($password) >= 8;
+
+$rolValido =
+    $rol !== null &&
+    strtolower(trim($rol->nombre)) === 'cliente';
+
+$datosValidos =
+    $nombreValido &&
+    $emailValido &&
+    $passwordValida &&
+    $rolValido;
+
+if (!$datosValidos) {
     header('Location: crearUsuario.php?resultado=error');
     exit;
 }

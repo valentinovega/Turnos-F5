@@ -1,8 +1,6 @@
 ﻿<?php
-// Protege las funciones administrativas segÃºn el rol de la sesiÃ³n.
-require_once __DIR__ . '/../admin.php';
 
-// Carga el modelo que persiste la modificaciÃ³n.
+require_once __DIR__ . '/../admin.php';
 require_once __DIR__ . '/../../Models/Cancha.php';
 
 // Acepta cambios Ãºnicamente desde un formulario POST.
@@ -12,12 +10,24 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Valida el identificador, comprueba el registro y valida los campos del formulario.
-$id_cancha = filter_var($_POST['id_cancha'] ?? null, FILTER_VALIDATE_INT);
-$cancha = $id_cancha ? Cancha::obtenerPorId($id_cancha) : null;
+$idCancha = (int) ($_POST['id_cancha'] ?? 0);
+$cancha = Cancha::obtenerPorId($idCancha);
+
 $nombre = trim($_POST['nombre'] ?? '');
 $tipo = $_POST['tipo'] ?? '';
 $estado = $_POST['estado'] ?? '';
-if (!$cancha || $nombre === '' || !in_array($tipo, ['Cubierta', 'Al aire libre'], true) || !in_array($estado, ['Disponible', 'Mantenimiento'], true)) {
+
+$tiposPermitidos = ['Cubierta', 'Al aire libre'];
+$estadosPermitidos = ['Disponible', 'Mantenimiento'];
+
+$datosValidos =
+    $idCancha > 0 &&
+    $cancha !== null &&
+    $nombre !== '' &&
+    in_array($tipo, $tiposPermitidos) &&
+    in_array($estado, $estadosPermitidos);
+
+if (!$datosValidos) {
     header('Location: indexCanchas.php?resultado=error');
     exit;
 }

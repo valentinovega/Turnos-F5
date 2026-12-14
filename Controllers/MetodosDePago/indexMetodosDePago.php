@@ -9,9 +9,8 @@ require_once __DIR__ . '/../../Models/MetodoDePago.php';
 
 // Obtiene las opciones del catÃ¡logo para mostrarlas.
 $metodosDePago = MetodoDePago::obtenerTodos();
-$tokenCSRF = tokenCSRF();
-$tituloPagina = 'MÃ©todos de pago Â· Tercer Tiempo';
+$tokenCSRF = tokenCSRF();   
 
-// Entrega los registros a la vista del catÃ¡logo.
+// Entrega los registros a la vista del catalogo.
 require_once __DIR__ . '/../../Views/MetodosDePago/index.view.php';
 

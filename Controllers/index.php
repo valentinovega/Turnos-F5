@@ -1,8 +1,6 @@
 <?php
 // Protege las funciones administrativas según el rol de la sesión.
 require_once __DIR__ . '/admin.php';
-
-// Carga la función de escape que utilizan las vistas.
 require_once __DIR__ . '/funciones.php';
 
 // Establece el título que muestra la cabecera común.
@@ -26,5 +24,6 @@ require_once __DIR__ . '/../Views/Partials/cabecera.php';
     <a class="modulo" href="MetodosDePago/indexMetodosDePago.php"><span>04</span><h2>Métodos de pago</h2><p>Administrar las opciones del catálogo.</p></a>
 </section>
 <?php
+
 // Cierra la estructura común de la pantalla.
 require_once __DIR__ . '/../Views/Partials/pie.php';

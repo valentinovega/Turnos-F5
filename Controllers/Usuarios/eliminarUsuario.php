@@ -12,9 +12,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Busca el usuario indicado y ejecuta su eliminaciÃ³n.
-$id_usuario = filter_var($_POST['id_usuario'] ?? null, FILTER_VALIDATE_INT);
-$usuario = $id_usuario ? Usuario::obtenerPorId($id_usuario) : null;
-$resultado = $usuario ? $usuario->eliminar() : false;
+$idUsuario = (int) ($_POST['id_usuario'] ?? 0);
+$resultado = false;
+
+if ($idUsuario > 0) {
+    $usuario = Usuario::obtenerPorId($idUsuario);
+
+    if ($usuario !== null) {
+        $resultado = $usuario->eliminar();
+    }
+}
 
 // Devuelve el resultado al listado de usuarios.
 header('Location: indexUsuarios.php?resultado=' . ($resultado ? 'eliminado' : 'error'));

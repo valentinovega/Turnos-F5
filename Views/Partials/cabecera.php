@@ -1,11 +1,9 @@
 <?php
-// Define un título predeterminado cuando la vista no envía uno propio.
+// Usa el título enviado por la vista o uno predeterminado.
 $tituloPagina = $tituloPagina ?? 'Panel de gestión · Tercer Tiempo';
-$rutaScript = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
-$marcaControladores = '/Controllers/';
-$posicionControladores = strpos($rutaScript, $marcaControladores);
-$baseProyecto = $posicionControladores === false ? '' : substr($rutaScript, 0, $posicionControladores);
-$baseProyectoUrl = $baseProyecto === '' ? '' : $baseProyecto . '/';
+
+// Rutas principales del proyecto.
+$baseProyectoUrl = '/Gestion-de-Turnos-F5-main/';
 $baseControladores = $baseProyectoUrl . 'Controllers/';
 ?>
 <!DOCTYPE html>

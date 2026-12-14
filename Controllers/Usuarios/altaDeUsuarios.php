@@ -6,7 +6,14 @@ require_once __DIR__ . '/../../Models/Usuario.php';
 require_once __DIR__ . '/../../Models/Rol.php';
 
 // Acepta el registro solo desde el formulario protegido por token.
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !validarTokenCSRF($_POST['token_csrf'] ?? null)) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: ../Auth/registro.php?resultado=registro');
+    exit;
+}
+
+$tokenValido = validarTokenCSRF($_POST['token_csrf'] ?? null);
+
+if (!$tokenValido) {
     header('Location: ../Auth/registro.php?resultado=registro');
     exit;
 }
@@ -16,7 +23,23 @@ $nombre = trim($_POST['nombre'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $telefono = trim($_POST['telefono'] ?? '');
 $password = $_POST['password'] ?? '';
-if ($nombre === '' || strlen($nombre) > 100 || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 8) {
+
+if ($nombre === '' || strlen($nombre) > 100) {
+    header('Location: ../Auth/registro.php?resultado=registro');
+    exit;
+}
+
+if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+    header('Location: ../Auth/registro.php?resultado=registro');
+    exit;
+}
+
+if ($telefono === '' || strlen($telefono) > 20) {
+    header('Location: ../Auth/registro.php?resultado=registro');
+    exit;
+}
+
+if (strlen($password) < 8) {
     header('Location: ../Auth/registro.php?resultado=registro');
     exit;
 }

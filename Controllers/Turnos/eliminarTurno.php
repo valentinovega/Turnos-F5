@@ -12,12 +12,20 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Busca el turno solicitado y bloquea la eliminaciÃ³n si todavÃ­a tiene reservas.
-$id_turno = filter_var($_POST['id_turno'] ?? null, FILTER_VALIDATE_INT);
-$turno = $id_turno ? Turno::obtenerPorId($id_turno) : null;
-if (!$turno) {
+$idTurno = (int) ($_POST['id_turno'] ?? 0);
+
+if ($idTurno <= 0) {
     header('Location: indexTurnos.php?resultado=error');
     exit;
 }
+
+$turno = Turno::obtenerPorId($idTurno);
+
+if ($turno === null) {
+    header('Location: indexTurnos.php?resultado=error');
+    exit;
+}
+
 if (count($turno->reservas()) > 0) {
     header('Location: indexTurnos.php?resultado=en_uso');
     exit;

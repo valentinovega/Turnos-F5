@@ -12,7 +12,7 @@ $mensajes = [
 ];
 
 $resultado = $_GET['resultado'] ?? null;
-$esError = $resultado === 'error';
+$error = $resultado === 'error';
 ?>
 
 <!-- Encabezado del listado y acceso al formulario de reserva. -->
@@ -27,7 +27,7 @@ $esError = $resultado === 'error';
 
 <!-- Muestra el resultado de la última acción. -->
 <?php if ($resultado !== null && isset($mensajes[$resultado])): ?>
-    <p class="aviso <?= $esError ? 'aviso-error' : '' ?>">
+    <p class="aviso <?= $error ? 'aviso-error' : '' ?>">
         <?= escapar($mensajes[$resultado]) ?>
     </p>
 <?php endif; ?>
@@ -47,58 +47,36 @@ $esError = $resultado === 'error';
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($reservas as $reserva): ?>
-                <?php
-                $usuario = $reserva->usuario();
-                $turno = $reserva->turno();
-                $cancha = $turno ? $turno->cancha() : null;
-                $metodo = $reserva->metodoDePago();
-
-                $nombreUsuario = $usuario ? $usuario->nombre : 'Usuario eliminado';
-                $nombreCancha = $cancha ? $cancha->nombre : 'Cancha no disponible';
-                $nombreMetodo = $metodo ? $metodo->tipo : 'Sin método';
-                $precioValor = (float) ($turno ? $turno->precio : 0);
-                $precioFormateado = '$' . number_format($precioValor, 2, ',', '.');
-                $puedeCancelar = $reserva->estado !== 'Cancelada';
-                ?>
+            <?php foreach ($reservasMostrar as $reserva): ?>
                 <tr>
-                    <td><?= escapar($reserva->id_reserva) ?></td>
-                    <td><?= escapar($nombreUsuario) ?></td>
+                    <td><?= escapar($reserva['id']) ?></td>
+                    <td><?= escapar($reserva['nombreUsuario']) ?></td>
                     <td>
-                        <?= escapar($nombreCancha) ?>
-                        <?php if ($turno): ?>
-                            <?php
-                            $horaInicio = substr($turno->hora_inicio, 0, 5);
-                            $horaFin = substr($turno->hora_fin, 0, 5);
-                            ?>
+                        <?= escapar($reserva['nombreCancha']) ?>
+                        <?php if ($reserva['fecha'] !== ''): ?>
                             <br>
                             <span class="ayuda">
-                                <?= escapar($turno->fecha) ?> · <?= escapar($horaInicio) ?>–<?= escapar($horaFin) ?>
+                                <?= escapar($reserva['fecha']) ?> ·
+                                <?= escapar($reserva['horaInicio']) ?>–<?= escapar($reserva['horaFin']) ?>
                             </span>
                         <?php endif; ?>
                     </td>
-                    <td><?= escapar($nombreMetodo) ?></td>
-                    <td><?= escapar($precioFormateado) ?></td>
-                    <td><?= escapar($reserva->estado) ?></td>
+                    <td><?= escapar($reserva['nombreMetodo']) ?></td>
+                    <td>$<?= number_format($reserva['precio'], 2, ',', '.') ?></td>
+                    <td><?= escapar($reserva['estado']) ?></td>
                     <td>
                         <div class="acciones">
                             <a
                                 class="boton boton-secundario"
-                                href="editarReserva.php?id=<?= escapar($reserva->id_reserva) ?>"
+                                href="editarReserva.php?id=<?= escapar($reserva['id']) ?>"
                             >
                                 Editar
                             </a>
-                            <?php if ($puedeCancelar): ?>
-                                <form
-                                    action="eliminarReserva.php"
-                                    method="POST"
+                            <?php if ($reserva['puedeCancelar']): ?>
+                                <form action="eliminarReserva.php" method="POST"
                                     onsubmit="return confirm('¿Cancelar esta reserva? Se conservará en el historial.');"
                                 >
-                                    <input
-                                        type="hidden"
-                                        name="id_reserva"
-                                        value="<?= escapar($reserva->id_reserva) ?>"
-                                    >
+                                    <input type="hidden" name="id_reserva" value="<?= escapar($reserva['id']) ?>">
                                     <button class="boton boton-peligro" type="submit">Cancelar</button>
                                 </form>
                             <?php endif; ?>
@@ -110,7 +88,7 @@ $esError = $resultado === 'error';
     </table>
 </div>
 
-<?php if (count($reservas) === 0): ?>
+<?php if (empty($reservasMostrar)): ?>
     <p class="vacio">Todavía no hay reservas registradas.</p>
 <?php endif; ?>
 

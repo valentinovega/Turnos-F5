@@ -12,13 +12,23 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Busca la cancha y evita borrar en cascada los turnos que dependen de ella.
-$id_cancha = filter_var($_POST['id_cancha'] ?? null, FILTER_VALIDATE_INT);
-$cancha = $id_cancha ? Cancha::obtenerPorId($id_cancha) : null;
-if (!$cancha) {
+$idCancha = (int) ($_POST['id_cancha'] ?? 0);
+
+if ($idCancha <= 0) {
     header('Location: indexCanchas.php?resultado=error');
     exit;
 }
-if (count($cancha->turnos()) > 0) {
+
+$cancha = Cancha::obtenerPorId($idCancha);
+
+if ($cancha === null) {
+    header('Location: indexCanchas.php?resultado=error');
+    exit;
+}
+
+$turnos = $cancha->turnos();
+
+if (count($turnos) > 0) {
     header('Location: indexCanchas.php?resultado=en_uso');
     exit;
 }

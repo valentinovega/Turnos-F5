@@ -3,15 +3,18 @@
 $tituloPagina = 'Crear reserva · Tercer Tiempo';
 require __DIR__ . '/../Partials/cabecera.php';
 
-$resultado = $_GET['resultado'] ?? null;
-$tieneErrorResultado = $resultado !== null && in_array($resultado, ['error', 'turno_ocupado'], true);
-$mensajeResultado = $resultado === 'turno_ocupado'
-    ? 'Ese turno acaba de ser reservado. Elegí otro horario.'
-    : 'No se pudo crear la reserva. Revisá los datos ingresados.';
+$resultado = $_GET['resultado'] ?? '';
 
-$sinMetodosPago = count($metodosDePago) === 0;
-$sinTurnos = count($turnos) === 0;
-$sinUsuarios = count($usuarios) === 0;
+if ($resultado === 'turno_ocupado') {
+    $mensajeResultado = 'Ese turno acaba de ser reservado. Elegí otro horario.';
+} elseif ($resultado === 'error') {
+    $mensajeResultado = 'No se pudo crear la reserva. Revisá los datos ingresados.';
+}
+
+$tieneErrorResultado = $resultado === 'error' || $resultado === 'turno_ocupado';
+$sinMetodosPago = empty($metodosDePago);
+$sinTurnos = empty($turnos);
+$sinUsuarios = empty($usuarios);
 $bloqueaEnvio = $sinTurnos || $sinUsuarios || $sinMetodosPago;
 ?>
 

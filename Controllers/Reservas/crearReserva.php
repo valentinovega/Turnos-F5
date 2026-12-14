@@ -12,7 +12,6 @@ require_once __DIR__ . '/../../Models/MetodoDePago.php';
 $usuarios = Usuario::obtenerTodos();
 $turnos = Turno::obtenerDisponibles();
 $metodosDePago = MetodoDePago::obtenerTodos();
-$tituloPagina = 'Crear reserva Â· Tercer Tiempo';
 
 // Presenta el formulario para crear una reserva.
 require_once __DIR__ . '/../../Views/Reservas/create.view.php';

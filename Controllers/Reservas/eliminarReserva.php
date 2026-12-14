@@ -12,9 +12,17 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Busca la reserva y cambia su estado a Cancelada.
-$id_reserva = filter_var($_POST['id_reserva'] ?? null, FILTER_VALIDATE_INT);
-$reserva = $id_reserva ? Reserva::obtenerPorId($id_reserva) : null;
-$resultado = $reserva ? $reserva->eliminar() : false;
+$idReserva = (int) ($_POST['id_reserva'] ?? 0);
+$reserva = null;
+$resultado = false;
+
+if ($idReserva > 0) {
+    $reserva = Reserva::obtenerPorId($idReserva);
+
+    if ($reserva !== null) {
+        $resultado = $reserva->cancelar();
+    }
+}
 
 // Devuelve al listado con el resultado de la cancelaciÃ³n.
 header('Location: indexReservas.php?resultado=' . ($resultado ? 'eliminado' : 'error'));

@@ -13,18 +13,28 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !validarTokenCSRF($_POST['token_csr
 }
 
 // Busca la opciÃ³n y evita borrar referencias usadas por reservas.
-$id_metodo_de_pago = filter_var($_POST['id_metodo_de_pago'] ?? null, FILTER_VALIDATE_INT);
-$metodoDePago = $id_metodo_de_pago ? MetodoDePago::obtenerPorId($id_metodo_de_pago) : null;
-if (!$metodoDePago) {
+$idMetodoPago = (int) ($_POST['id_metodo_de_pago'] ?? 0);
+
+if ($idMetodoPago <= 0) {
     header('Location: indexMetodosDePago.php?resultado=error');
     exit;
 }
-if (count($metodoDePago->reservas()) > 0) {
+
+$metodoDePago = MetodoDePago::obtenerPorId($idMetodoPago);
+
+if ($metodoDePago === null) {
+    header('Location: indexMetodosDePago.php?resultado=error');
+    exit;
+}
+
+$reservas = $metodoDePago->reservas();
+
+if (count($reservas) > 0) {
     header('Location: indexMetodosDePago.php?resultado=en_uso');
     exit;
 }
 
-// Elimina el mÃ©todo solo cuando ninguna reserva lo utiliza.
+// Elimina el metodo solo cuando ninguna reserva lo utiliza.
 $resultado = $metodoDePago->eliminar();
 header('Location: indexMetodosDePago.php?resultado=' . ($resultado ? 'eliminado' : 'error'));
 exit;

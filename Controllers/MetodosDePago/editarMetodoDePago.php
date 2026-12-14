@@ -8,15 +8,21 @@ require_once __DIR__ . '/../funciones.php';
 require_once __DIR__ . '/../../Models/MetodoDePago.php';
 
 // Valida el identificador y busca el mÃ©todo solicitado.
-$id_metodo_de_pago = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-$metodoDePago = $id_metodo_de_pago ? MetodoDePago::obtenerPorId($id_metodo_de_pago) : null;
-if (!$metodoDePago) {
+$idMetodoPago = (int) ($_GET['id'] ?? 0);
+
+if ($idMetodoPago <= 0) {
+    header('Location: indexMetodosDePago.php?resultado=error');
+    exit;
+}
+
+$metodoDePago = MetodoDePago::obtenerPorId($idMetodoPago);
+
+if ($metodoDePago === null) {
     header('Location: indexMetodosDePago.php?resultado=error');
     exit;
 }
 
 // Presenta el formulario de ediciÃ³n.
-$tituloPagina = 'Editar mÃ©todo de pago Â· Tercer Tiempo';
 $tokenCSRF = tokenCSRF();
 require_once __DIR__ . '/../../Views/MetodosDePago/edit.view.php';
 

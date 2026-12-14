@@ -1,13 +1,16 @@
 <?php
-// Carga la navegación del cliente con un enlace para volver al día elegido.
+
+// Define el título y carga la cabecera del usuario.
 $tituloPagina = 'Confirmar turno · Tercer Tiempo';
 require __DIR__ . '/../Partials/cabeceraUsuario.php';
 
-$sinMetodosPago = count($metodosDePago) === 0;
+$sinMetodosPago = empty($metodosDePago);
 $horaInicioFormateada = substr($horaInicio, 0, 5);
 $precioFormateado = '$' . number_format((float) $precio, 0, ',', '.');
+
 $urlVolver = 'portalUsuario.php?fecha=' . urlencode($fechaSeleccionada) . '#disponibles';
 ?>
+
 
 <!-- Resume el turno seleccionado antes de aceptar la reserva. -->
 <section class="encabezado-pagina">

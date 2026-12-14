@@ -16,31 +16,67 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Busca la reserva y valida los datos recibidos.
-$id_reserva = filter_var($_POST['id_reserva'] ?? null, FILTER_VALIDATE_INT);
-$reserva = $id_reserva ? Reserva::obtenerPorId($id_reserva) : null;
-$id_usuario = filter_var($_POST['id_usuario'] ?? null, FILTER_VALIDATE_INT);
-$id_turno = filter_var($_POST['id_turno'] ?? null, FILTER_VALIDATE_INT);
-$id_metodo_de_pago = filter_var($_POST['id_metodo_de_pago'] ?? null, FILTER_VALIDATE_INT);
-$turno = $id_turno ? Turno::obtenerPorId($id_turno) : null;
+$idReserva = (int) ($_POST['id_reserva'] ?? 0);
+$idUsuario = (int) ($_POST['id_usuario'] ?? 0);
+$idTurno = (int) ($_POST['id_turno'] ?? 0);
+$idMetodoPago = (int) ($_POST['id_metodo_de_pago'] ?? 0);
+
 $estado = $_POST['estado'] ?? '';
-$estadoAnterior = $reserva ? $reserva->estado : '';
-if (!$reserva || !$id_usuario || !Usuario::obtenerPorId($id_usuario) || !$turno || !$id_metodo_de_pago || !MetodoDePago::obtenerPorId($id_metodo_de_pago) || !in_array($estado, ['Pendiente', 'Confirmada', 'Cancelada'], true)) {
+
+if (
+    $idReserva <= 0 ||
+    $idUsuario <= 0 ||
+    $idTurno <= 0 ||
+    $idMetodoPago <= 0
+) {
     header('Location: indexReservas.php?resultado=error');
     exit;
 }
 
-// Comprueba que el turno elegido estÃ© libre o ya pertenezca a esta reserva.
-$turnosDisponibles = Turno::obtenerDisponibles($id_reserva);
-$idsDisponibles = array_map(function ($turno) { return (int) $turno->id_turno; }, $turnosDisponibles);
-if (!in_array((int) $id_turno, $idsDisponibles, true)) {
-    header('Location: editarReserva.php?id=' . $id_reserva . '&resultado=turno_ocupado');
+$reserva = Reserva::obtenerPorId($idReserva);
+$usuario = Usuario::obtenerPorId($idUsuario);
+$turno = Turno::obtenerPorId($idTurno);
+$metodoDePago = MetodoDePago::obtenerPorId($idMetodoPago);
+
+$estadosPermitidos = [
+    'Pendiente',
+    'Confirmada',
+    'Cancelada'
+];
+
+$datosValidos =
+    $reserva !== null &&
+    $usuario !== null &&
+    $turno !== null &&
+    $metodoDePago !== null &&
+    in_array($estado, $estadosPermitidos, true);
+
+if (!$datosValidos) {
+    header('Location: indexReservas.php?resultado=error');
     exit;
 }
 
+$estadoAnterior = $reserva->estado;
+
+// Comprueba que el turno elegido estÃ© libre o ya pertenezca a esta reserva.
+$turnosDisponibles = Turno::obtenerDisponibles($idReserva);
+$turnoDisponible = false;
+
+foreach ($turnosDisponibles as $turnoDisponibleActual) {
+    if ((int) $turnoDisponibleActual->id_turno === $idTurno) {
+        $turnoDisponible = true;
+        break;
+    }
+}
+
+if (!$turnoDisponible) {
+    header('Location: editarReserva.php?id=' . $idReserva . '&resultado=turno_ocupado');
+    exit;
+}
 // Actualiza las claves forÃ¡neas y el estado de la reserva.
-$reserva->id_usuario = $id_usuario;
-$reserva->id_turno = $id_turno;
-$reserva->id_metodo_de_pago = $id_metodo_de_pago;
+$reserva->id_usuario = $idUsuario;
+$reserva->id_turno = $idTurno;
+$reserva->id_metodo_de_pago = $idMetodoPago;
 $reserva->estado = $estado;
 $resultado = $reserva->actualizar();
 

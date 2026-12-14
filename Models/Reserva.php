@@ -110,7 +110,7 @@ class Reserva extends Conexion
     }
 
     // Cancela la reserva cambiando el estado y conserva el historial del cliente.
-    public function eliminar()
+    public function cancelar()
     {
         $this->conectar();
         $preparacion = mysqli_prepare($this->conexion, "UPDATE reservas SET estado = 'Cancelada' WHERE id_reserva = ?");

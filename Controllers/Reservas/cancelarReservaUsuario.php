@@ -3,7 +3,16 @@
 // Restringe la cancelaciÃ³n a clientes autenticados y carga el modelo.
 require_once __DIR__ . '/../seguridad.php';
 require_once __DIR__ . '/../../Models/Reserva.php';
-exigirCliente();
+
+if (!exigirSesion()) {
+    header('Location: ../Auth/login.php');
+    exit;
+}
+
+if (!exigirCliente()) {
+    header('Location: ../index.php');
+    exit;
+}
 
 // Acepta la cancelaciÃ³n solo desde un formulario POST protegido.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !validarTokenCSRF($_POST['token_csrf'] ?? null)) {
@@ -12,17 +21,31 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !validarTokenCSRF($_POST['token_csr
 }
 
 // Busca la reserva y comprueba que pertenezca a la sesiÃ³n actual.
-$id_reserva = filter_var($_POST['id_reserva'] ?? null, FILTER_VALIDATE_INT);
-$reserva = $id_reserva ? Reserva::obtenerPorId($id_reserva) : null;
-if (!$reserva || (int) $reserva->id_usuario !== (int) $_SESSION['id_usuario']) {
+$idReserva = (int) ($_POST['id_reserva'] ?? 0);
+
+if ($idReserva <= 0) {
+    header('Location: ../Usuarios/portalUsuario.php?resultado=error');
+    exit;
+}
+
+$reserva = Reserva::obtenerPorId($idReserva);
+
+if ($reserva === null) {
+    header('Location: ../Usuarios/portalUsuario.php?resultado=error');
+    exit;
+}
+
+$idUsuarioActual = (int) $_SESSION['id_usuario'];
+
+if ((int) $reserva->id_usuario !== $idUsuarioActual) {
     header('Location: ../Usuarios/portalUsuario.php?resultado=error');
     exit;
 }
 
 // Marca la reserva como cancelada para conservarla en el historial.
-$resultado = $reserva->eliminar();
+$resultado = $reserva->cancelar();
 $turno = $reserva->turno();
-$fecha = $turno ? '&fecha=' . urlencode($turno->fecha) : '';
+$fecha = $turno ? '&fecha=' . $turno->fecha : '';
 header('Location: ../Usuarios/portalUsuario.php?resultado=' . ($resultado ? 'cancelada' : 'error') . $fecha);
 exit;
 

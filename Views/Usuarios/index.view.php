@@ -27,7 +27,16 @@ $mensajes = [
 <!-- Tabla de usuarios con acciones de edición y eliminación. -->
 <div class="tabla-contenedor">
     <table>
-        <thead><tr><th>ID</th><th>Nombre</th><th>Teléfono</th><th>Email</th><th>Rol</th><th>Acciones</th></tr></thead>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
         <tbody>
         <?php foreach ($usuarios as $usuario) { $rol = $usuario->rol(); ?>
             <tr>
@@ -52,5 +61,8 @@ $mensajes = [
 </div>
 
 <!-- Informa si todavía no hay cuentas cargadas. -->
-<?php if (count($usuarios) === 0) { ?><p class="vacio">Todavía no hay usuarios registrados.</p><?php } ?>
+<?php if (empty($usuarios)): ?>
+    <p class="vacio">Todavía no hay usuarios registrados.</p>
+<?php endif; ?>
+
 <?php require __DIR__ . '/../Partials/pie.php'; ?>

@@ -1,13 +1,18 @@
 <?php
-// Carga la cabecera compartida y nombra la acción de edición.
+
+// Define el título y carga la cabecera.
 $tituloPagina = 'Editar turno · Tercer Tiempo';
 require __DIR__ . '/../Partials/cabecera.php';
 
-$resultado = $_GET['resultado'] ?? null;
-$tieneErrorResultado = $resultado !== null && in_array($resultado, ['error', 'superpuesto'], true);
-$mensajeResultado = $resultado === 'superpuesto'
-    ? 'Ese horario se superpone con otro turno de la misma cancha.'
-    : 'No se pudieron guardar los cambios. Revisá la fecha y el horario.';
+$resultado = $_GET['resultado'] ?? '';
+
+if ($resultado === 'superpuesto') {
+    $mensajeResultado = 'Ese horario se superpone con otro turno de la misma cancha.';
+} elseif ($resultado === 'error') {
+    $mensajeResultado = 'No se pudieron guardar los cambios. Revisá la fecha y el horario.';
+}
+
+$tieneErrorResultado = $resultado === 'error' || $resultado === 'superpuesto';
 
 $horaInicio = substr($turno->hora_inicio, 0, 5);
 $horaFin = substr($turno->hora_fin, 0, 5);

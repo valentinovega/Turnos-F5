@@ -3,13 +3,16 @@
 $tituloPagina = 'Editar reserva · Tercer Tiempo';
 require __DIR__ . '/../Partials/cabecera.php';
 
-$resultado = $_GET['resultado'] ?? null;
-$tieneErrorResultado = $resultado !== null && in_array($resultado, ['error', 'turno_ocupado'], true);
-$mensajeResultado = $resultado === 'turno_ocupado'
-    ? 'Ese turno ya no está libre. Elegí otro horario.'
-    : 'No se pudieron guardar los cambios. Revisá los datos.';
+$resultado = $_GET['resultado'] ?? '';
 
-$sinMetodosPago = count($metodosDePago) === 0;
+if ($resultado === 'turno_ocupado') {
+    $mensajeResultado = 'Ese turno ya no está libre. Elegí otro horario.';
+} elseif ($resultado === 'error') {
+    $mensajeResultado = 'No se pudieron guardar los cambios. Revisá los datos.';
+}
+
+$tieneErrorResultado = $resultado === 'error' || $resultado === 'turno_ocupado';
+$sinMetodosPago = empty($metodosDePago);
 $precioFormateado = '$' . number_format((float) $precioTurno, 0, ',', '.');
 $estadosReserva = ['Pendiente', 'Confirmada', 'Cancelada'];
 ?>

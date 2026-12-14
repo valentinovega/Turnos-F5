@@ -7,66 +7,158 @@ require_once __DIR__ . '/../../Models/Usuario.php';
 require_once __DIR__ . '/../../Models/Cancha.php';
 require_once __DIR__ . '/../../Models/Turno.php';
 require_once __DIR__ . '/../../Models/MetodoDePago.php';
-exigirCliente();
+
+if (!exigirSesion()) {
+    header('Location: ../Auth/login.php');
+    exit;
+}
+
+if (!exigirCliente()) {
+    header('Location: ../index.php');
+    exit;
+}
 
 // Valida la cancha, fecha y una de las franjas horarias admitidas.
-$idCancha = filter_var($_GET['id_cancha'] ?? null, FILTER_VALIDATE_INT);
-$fecha = is_string($_GET['fecha'] ?? null) ? $_GET['fecha'] : '';
-$horaInicio = is_string($_GET['hora_inicio'] ?? null) ? $_GET['hora_inicio'] : '';
+$idCancha = (int) ($_GET['id_cancha'] ?? 0);
+$fecha = $_GET['fecha'] ?? '';
+$horaInicio = $_GET['hora_inicio'] ?? '';
+
 $horariosPermitidos = [];
+
 for ($hora = 16; $hora < 23; $hora++) {
-    $horariosPermitidos[] = sprintf('%02d:00', $hora);
+    $horaFormateada = sprintf('%02d:00', $hora);
+    $horariosPermitidos[] = $horaFormateada;
 }
+
 $zonaHoraria = new DateTimeZone('America/Argentina/Buenos_Aires');
-$ahoraLocal = new DateTimeImmutable('now', $zonaHoraria);
-$fechaValidada = DateTimeImmutable::createFromFormat('!Y-m-d', $fecha, $zonaHoraria);
-if (!$idCancha || !$fechaValidada || $fechaValidada->format('Y-m-d') !== $fecha
-    || $fecha < $ahoraLocal->format('Y-m-d') || !in_array($horaInicio, $horariosPermitidos, true)) {
+$ahora = new DateTimeImmutable('now', $zonaHoraria);
+$hoy = $ahora->format('Y-m-d');
+
+$fechaValidada = DateTimeImmutable::createFromFormat(
+    '!Y-m-d',
+    $fecha,
+    $zonaHoraria
+);
+
+$canchaValida = $idCancha > 0;
+
+$fechaValida =
+    $fechaValidada !== false &&
+    $fechaValidada->format('Y-m-d') === $fecha;
+
+$fechaDisponible = $fecha >= $hoy;
+
+$horaValida = in_array(
+    $horaInicio,
+    $horariosPermitidos,
+    true
+);
+
+$datosValidos =
+    $canchaValida &&
+    $fechaValida &&
+    $fechaDisponible &&
+    $horaValida;
+
+if (!$datosValidos) {
     header('Location: ../Usuarios/portalUsuario.php?resultado=error');
     exit;
 }
 
 // Comprueba que la cuenta y la cancha sigan disponibles antes de mostrar la confirmaciÃ³n.
-$usuario = Usuario::obtenerPorId($_SESSION['id_usuario']);
+$idUsuario = (int) $_SESSION['id_usuario'];
+
+$usuario = Usuario::obtenerPorId($idUsuario);
+
+if ($usuario === null) {
+    header('Location: ../Usuarios/portalUsuario.php?resultado=error');
+    exit;
+}
+
 $cancha = Cancha::obtenerPorId($idCancha);
-if (!$usuario || !$cancha || strcasecmp(trim((string) $cancha->estado), 'Disponible') !== 0) {
-    header('Location: ../Usuarios/portalUsuario.php?fecha=' . urlencode($fecha) . '&resultado=cancha_no_disponible');
+
+if ($cancha === null) {
+    header('Location: ../Usuarios/portalUsuario.php?resultado=error');
+    exit;
+}
+
+if ($cancha->estado !== 'Disponible') {
+    header(
+        'Location: ../Usuarios/portalUsuario.php' .
+        '?fecha=' . $fecha .
+        '&resultado=cancha_no_disponible'
+    );
     exit;
 }
 
 // Revisa la agenda para que no se confirme un horario que ya reservÃ³ otra persona.
-$horaInicioSql = $horaInicio . ':00';
-$horaFinSql = sprintf('%02d:00:00', (int) substr($horaInicio, 0, 2) + 1);
-$turnosFecha = Turno::obtenerAgendaFecha($fecha);
-$turnoExistente = null;
-foreach ($turnosFecha as $turnoFecha) {
-    if ((int) $turnoFecha->id_cancha !== (int) $idCancha) {
+$horaInicioCompleta = $horaInicio . ':00';
+
+$partesHora = explode(':', $horaInicio);
+$hora = (int) $partesHora[0];
+$horaFinCompleta = sprintf('%02d:00:00', $hora + 1);
+
+$turnosDelDia = Turno::obtenerAgendaFecha($fecha);
+$turnoEncontrado = null;
+
+foreach ($turnosDelDia as $turno) {
+    $canchaSeleccionada =
+        (int) $turno->id_cancha === $idCancha;
+
+    if (!$canchaSeleccionada) {
         continue;
     }
-    if ($turnoFecha->id_reserva_activa
-        && $turnoFecha->hora_inicio < $horaFinSql
-        && $turnoFecha->hora_fin > $horaInicioSql) {
-        header('Location: ../Usuarios/portalUsuario.php?fecha=' . urlencode($fecha) . '&resultado=turno_ocupado');
+
+    $estaReservado =
+        $turno->id_reserva_activa &&
+        $turno->hora_inicio < $horaFinCompleta &&
+        $turno->hora_fin > $horaInicioCompleta;
+
+    if ($estaReservado) {
+        header(
+            '../Usuarios/portalUsuario.php' .
+            '?fecha=' . $fecha .
+            '&resultado=turno_ocupado'
+        );
         exit;
     }
-    if ($turnoFecha->hora_inicio === $horaInicioSql && $turnoFecha->hora_fin === $horaFinSql) {
-        $turnoExistente = $turnoFecha;
+
+    $turnoSeleccionado =
+        $turno->hora_inicio === $horaInicioCompleta &&
+        $turno->hora_fin === $horaFinCompleta;
+
+    if ($turnoSeleccionado) {
+        $turnoEncontrado = $turno;
     }
 }
 
-// Impide abrir el formulario de confirmaciÃ³n para una franja que ya comenzÃ³.
-if ($fecha === $ahoraLocal->format('Y-m-d') && $horaInicio <= $ahoraLocal->format('H:i')) {
-    header('Location: ../Usuarios/portalUsuario.php?fecha=' . urlencode($fecha) . '&resultado=turno_pasado');
+// Impide abrir el formulario de confirmación para una franja que ya comenzó.
+$horaActual = $ahora->format('H:i');
+
+$turnoEmpezado =
+    $fecha === $hoy &&
+    $horaInicio <= $horaActual;
+
+if ($turnoEmpezado) {
+    header(
+        'Location: ../Usuarios/portalUsuario.php' .
+        '?fecha=' . $fecha .
+        '&resultado=turno_pasado'
+    );
     exit;
 }
 
 // Prepara los datos del horario, su tarifa y los mÃ©todos disponibles.
-$precio = $turnoExistente ? (float) $turnoExistente->precio : 30000.00;
+if ($turnoEncontrado !== null) {
+    $precio = (float) $turnoEncontrado->precio;
+} else {
+    $precio = 30000.00;
+}
+
 $metodosDePago = MetodoDePago::obtenerTodos();
 $tokenCSRF = tokenCSRF();
 $fechaSeleccionada = $fecha;
-$horaFin = substr($horaFinSql, 0, 5);
-$tituloPagina = 'Confirmar turno Â· Tercer Tiempo';
+$horaFin = substr($horaFinCompleta, 0, 5);
 $esConfirmacionReserva = true;
 
 // Presenta el formulario para revisar los datos antes de reservar.
