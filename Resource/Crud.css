@@ -34,12 +34,16 @@ body {
 .barra-superior nav a:hover,
 .barra-superior nav a:focus-visible { color: var(--texto); }
 .barra-superior nav a.activo { color: var(--verde); }
+body:has(#mis-reservas:target) .barra-superior nav a.nav-reservar { color: var(--texto-secundario); }
+body:has(#mis-reservas:target) .barra-superior nav a.nav-mis-reservas { color: var(--verde); }
 .sesion-usuario { display: flex; align-items: center; gap: 12px; font-size: 12px; }
 .sesion-usuario form { margin: 0; }
 
 /* Limita el ancho de lectura y da espacio al contenido principal. */
 .contenedor { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 42px 0 72px; }
 .seccion-portal { margin-top: 54px; }
+.portal-seccion-reservar { padding-top: 24px; border-top: 1px solid var(--linea); }
+.portal-seccion-reservas { padding-top: 28px; border-top: 2px solid var(--verde); }
 .agenda-filtros { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 0 0 30px; }
 .agenda-filtros .campo { width: min(260px, 100%); }
 .agenda-canchas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 30px; margin-top: 24px; }
@@ -57,6 +61,8 @@ body {
 .agenda-slot-disponible { border-color: var(--verde); }
 .agenda-slot-disponible:hover, .agenda-slot-disponible:focus-visible { background: var(--verde); outline: none; }
 .agenda-slot-bloqueado { opacity: .62; cursor: not-allowed; }
+.agenda-slot-reservado { border-color: rgb(155 75 75); color: rgb(225 145 145); }
+.agenda-slot-cancha_no_disponible { border-color: rgb(105 45 45); color: rgb(190 110 110); }
 .agenda-slot-hora { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .agenda-slot-estado { color: var(--texto-secundario); font-size: 11px; }
 .agenda-slot-disponible .agenda-slot-estado { color: var(--texto); }

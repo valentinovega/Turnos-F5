@@ -33,7 +33,7 @@ $resultado = $_GET['resultado'] ?? '';
 <?php endif; ?>
 
 <!-- Muestra el calendario diario con siete turnos para cada cancha. -->
-<section id="disponibles" class="seccion-portal" aria-labelledby="titulo-disponibles">
+<section id="disponibles" class="seccion-portal portal-seccion-reservar" aria-labelledby="titulo-disponibles">
     <div class="encabezado-pagina">
         <h2 id="titulo-disponibles">Turnos disponibles</h2>
         <p>Las tres canchas ofrecen turnos de una hora entre las 16:00 y las 23:00.</p>
@@ -89,7 +89,7 @@ $resultado = $_GET['resultado'] ?? '';
                                 </button>
                             </form>
                         <?php } else { ?>
-                            <button class="agenda-slot agenda-slot-bloqueado" type="button" disabled aria-label="<?= escapar($horaMostrar . ', ' . $textoEstado) ?>">
+                            <button class="agenda-slot agenda-slot-bloqueado agenda-slot-<?= escapar($estado) ?>" type="button" disabled aria-label="<?= escapar($horaMostrar . ', ' . $textoEstado) ?>">
                                 <span class="agenda-slot-hora"><?= escapar($horaMostrar) ?></span><span class="agenda-slot-estado"><?= escapar($textoEstado) ?></span>
                             </button>
                         <?php } } ?>
@@ -102,7 +102,7 @@ $resultado = $_GET['resultado'] ?? '';
 </section>
 
 <!-- Muestra únicamente las reservas pertenecientes al cliente autenticado. -->
-<section id="mis-reservas" class="seccion-portal" aria-labelledby="titulo-reservas">
+<section id="mis-reservas" class="seccion-portal portal-seccion-reservas" aria-labelledby="titulo-reservas">
     <div class="encabezado-pagina">
         <h2 id="titulo-reservas">Mis reservas</h2>
         <p>Las solicitudes y reservas anteriores se conservan acá.</p>

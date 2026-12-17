@@ -8,7 +8,7 @@ $sinMetodosPago = empty($metodosDePago);
 $horaInicioFormateada = substr($horaInicio, 0, 5);
 $precioFormateado = '$' . number_format((float) $precio, 0, ',', '.');
 
-$urlVolver = 'portalUsuario.php?fecha=' . urlencode($fechaSeleccionada) . '#disponibles';
+$urlVolver = '../Usuarios/portalUsuario.php?fecha=' . urlencode($fechaSeleccionada) . '#disponibles';
 ?>
 
 
