@@ -8,6 +8,8 @@ $mensajes = [
     'actualizado'  => 'La reserva se actualizó.',
     'eliminado'    => 'La reserva se canceló y quedó en el historial.',
     'correo_error' => 'La reserva se actualizó, pero no se pudo enviar el comprobante por correo.',
+    'informe_enviado' => 'El informe mensual fue enviado al correo del administrador.',
+    'informe_error' => 'No se pudo generar o enviar el informe mensual.',
     'error'        => 'No se pudo completar la operación de la reserva.',
 ];
 
@@ -23,6 +25,51 @@ $error = $resultado === 'error';
     <div class="botones">
         <a class="boton" href="crearReserva.php">Crear reserva</a>
     </div>
+</section>
+
+<!-- Permite solicitar el informe mensual sin crear una vista nueva. -->
+<section class="panel-informe">
+    <h2>Informe mensual</h2>
+    <p>Seleccioná un mes y recibí el informe en tu correo.</p>
+
+    <form action="informeMensual.php" method="POST" class="formulario">
+        <input type="hidden" name="token_csrf" value="<?= escapar($tokenCSRF) ?>">
+
+        <?php
+        $nombresMeses = [
+            1 => 'Enero',
+            2 => 'Febrero',
+            3 => 'Marzo',
+            4 => 'Abril',
+            5 => 'Mayo',
+            6 => 'Junio',
+            7 => 'Julio',
+            8 => 'Agosto',
+            9 => 'Septiembre',
+            10 => 'Octubre',
+            11 => 'Noviembre',
+            12 => 'Diciembre'
+        ];
+        ?>
+
+        <div class="campo">
+            <label for="mes">Mes</label>
+            <select id="mes" name="mes" required>
+                <?php for ($mes = 1; $mes <= 12; $mes++): ?>
+                    <option value="<?= $mes ?>" <?= $mes === (int) date('n') ? 'selected' : '' ?>>
+                        <?= escapar($nombresMeses[$mes]) ?>
+                    </option>
+                <?php endfor; ?>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="anio">Año</label>
+            <input id="anio" name="anio" type="number" value="<?= date('Y') ?>" min="2024" max="<?= date('Y') ?>" required>
+        </div>
+
+        <button class="boton" type="submit">Enviar informe por correo</button>
+    </form>
 </section>
 
 <!-- Muestra el resultado de la última acción. -->
@@ -63,11 +110,15 @@ $error = $resultado === 'error';
                     </td>
                     <td><?= escapar($reserva['nombreMetodo']) ?></td>
                     <td>$<?= number_format($reserva['precio'], 2, ',', '.') ?></td>
-                    <td><?= escapar($reserva['estado']) ?></td>
+                    <td>
+                        <span class="estado-reserva estado-<?= escapar(strtolower($reserva['estado'])) ?>">
+                            <?= escapar($reserva['estado']) ?>
+                        </span>
+                    </td>
                     <td>
                         <div class="acciones">
                             <a
-                                class="boton boton-secundario"
+                                class="boton boton-editar"
                                 href="editarReserva.php?id=<?= escapar($reserva['id']) ?>"
                             >
                                 Editar

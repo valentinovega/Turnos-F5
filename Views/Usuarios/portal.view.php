@@ -44,7 +44,7 @@ $resultado = $_GET['resultado'] ?? '';
         <div class="campo">
             <label for="fecha-agenda">Fecha</label>
             <input id="fecha-agenda" type="date" name="fecha" min="<?= escapar($hoy) ?>" value="<?= escapar($fechaSeleccionada) ?>" required>
-        ```</div>
+        </div>
         <button class="boton boton-secundario" type="submit">Ver horarios</button>
     </form>
 
@@ -147,9 +147,7 @@ $resultado = $_GET['resultado'] ?? '';
                         <td><?= escapar($reserva->estado) ?></td>
                         <td>
                             <?php if ($puedeCancelar): ?>
-                                <form
-                                    action="../Reservas/cancelarReservaUsuario.php"
-                                    method="POST"
+                                <form action="../Reservas/cancelarReservaUsuario.php" method="POST"
                                     onsubmit="return confirm('¿Querés cancelar esta reserva?');"
                                 >
                                     <input type="hidden" name="token_csrf" value="<?= escapar($tokenCSRF) ?>">

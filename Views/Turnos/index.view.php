@@ -25,6 +25,34 @@ $esError = $resultado === 'error' || $resultado === 'en_uso';
     </div>
 </section>
 
+<!-- Permite encontrar turnos por fecha o cancha. -->
+<form class="filtros-turnos" method="GET" action="indexTurnos.php">
+    <div class="campo">
+        <label for="fecha">Fecha</label>
+        <input id="fecha" name="fecha" type="date" value="<?= escapar($fechaFiltro) ?>">
+    </div>
+
+    <div class="campo">
+        <label for="id_cancha">Cancha</label>
+        <select id="id_cancha" name="id_cancha">
+            <option value="">Todas las canchas</option>
+            <?php foreach ($canchas as $cancha): ?>
+                <option
+                    value="<?= escapar($cancha->id_cancha) ?>"
+                    <?= (int) $idCanchaFiltro === (int) $cancha->id_cancha ? 'selected' : '' ?>
+                >
+                    <?= escapar($cancha->nombre) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+
+    <div class="botones">
+        <button class="boton" type="submit">Filtrar</button>
+        <a class="boton boton-secundario" href="indexTurnos.php">Limpiar</a>
+    </div>
+</form>
+
 <!-- Muestra el resultado de la última acción. -->
 <?php if ($resultado !== null && isset($mensajes[$resultado])): ?>
     <p class="aviso <?= $esError ? 'aviso-error' : '' ?>">
@@ -55,7 +83,7 @@ $esError = $resultado === 'error' || $resultado === 'en_uso';
                 $horaFin = substr($turno->hora_fin, 0, 5);
                 $precioFormateado = '$' . number_format((float) $turno->precio, 0, ',', '.');
                 ?>
-                <tr>
+                <tr class="<?= $turno->pasado ? 'turno-pasado' : 'turno-futuro' ?>">
                     <td><?= escapar($turno->id_turno) ?></td>
                     <td><?= escapar($nombreCancha) ?></td>
                     <td><?= escapar($turno->fecha) ?></td>
@@ -65,7 +93,7 @@ $esError = $resultado === 'error' || $resultado === 'en_uso';
                     <td>
                         <div class="acciones">
                             <a
-                                class="boton boton-secundario"
+                                class="boton boton-editar"
                                 href="editarTurno.php?id=<?= escapar($turno->id_turno) ?>"
                             >
                                 Editar
@@ -85,7 +113,9 @@ $esError = $resultado === 'error' || $resultado === 'en_uso';
 </div>
 
 <?php if (count($turnos) === 0): ?>
-    <p class="vacio">Todavía no hay turnos cargados.</p>
+    <p class="vacio">
+        <?= $hayFiltros ? 'No hay turnos que coincidan con los filtros.' : 'Todavía no hay turnos cargados.' ?>
+    </p>
 <?php endif; ?>
 
 <?php require __DIR__ . '/../Partials/pie.php'; ?>

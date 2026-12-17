@@ -146,6 +146,76 @@ class Reserva extends Conexion
         return $reservas;
     }
 
+    // Obtiene los totales del mes seleccionado para el informe administrativo.
+    public static function obtenerInformeMensual($mes, $anio)
+    {
+        $conexionAMysql = new Conexion();
+        $conexionAMysql->conectar();
+        $conexion = $conexionAMysql->conexion;
+
+        $inicio = sprintf('%04d-%02d-01', $anio, $mes);
+        $fin = date('Y-m-t', strtotime($inicio));
+
+        $consulta = mysqli_prepare($conexion, "SELECT
+            COUNT(*) AS total_reservas,
+            SUM(CASE WHEN r.estado = 'Confirmada' THEN 1 ELSE 0 END) AS confirmadas,
+            SUM(CASE WHEN r.estado = 'Pendiente' THEN 1 ELSE 0 END) AS pendientes,
+            SUM(CASE WHEN r.estado = 'Cancelada' THEN 1 ELSE 0 END) AS canceladas,
+            COALESCE(SUM(CASE WHEN r.estado = 'Confirmada' THEN t.precio ELSE 0 END), 0) AS recaudado
+            FROM reservas r
+            INNER JOIN turnos t ON t.id_turno = r.id_turno
+            WHERE t.fecha BETWEEN ? AND ?");
+        mysqli_stmt_bind_param($consulta, "ss", $inicio, $fin);
+        mysqli_stmt_execute($consulta);
+        $resumen = mysqli_stmt_get_result($consulta)->fetch_assoc();
+
+        $metodos = self::obtenerResumenPorCampo(
+            $conexion,
+            $inicio,
+            $fin,
+            "SELECT mp.tipo AS nombre, COUNT(*) AS cantidad
+             FROM reservas r
+             INNER JOIN turnos t ON t.id_turno = r.id_turno
+             INNER JOIN metodos_de_pago mp ON mp.id_metodo_de_pago = r.id_metodo_de_pago
+             WHERE t.fecha BETWEEN ? AND ?
+             GROUP BY mp.tipo ORDER BY cantidad DESC"
+        );
+
+        $canchas = self::obtenerResumenPorCampo(
+            $conexion,
+            $inicio,
+            $fin,
+            "SELECT c.nombre, COUNT(*) AS cantidad
+             FROM reservas r
+             INNER JOIN turnos t ON t.id_turno = r.id_turno
+             INNER JOIN canchas c ON c.id_cancha = t.id_cancha
+             WHERE t.fecha BETWEEN ? AND ?
+             GROUP BY c.nombre ORDER BY cantidad DESC"
+        );
+
+        return [
+            'resumen' => $resumen,
+            'metodos' => $metodos,
+            'canchas' => $canchas
+        ];
+    }
+
+    // Ejecuta una consulta agrupada por método de pago o cancha.
+    private static function obtenerResumenPorCampo($conexion, $inicio, $fin, $sql)
+    {
+        $consulta = mysqli_prepare($conexion, $sql);
+        mysqli_stmt_bind_param($consulta, "ss", $inicio, $fin);
+        mysqli_stmt_execute($consulta);
+        $resultado = mysqli_stmt_get_result($consulta);
+
+        $datos = [];
+        while ($fila = $resultado->fetch_assoc()) {
+            $datos[] = $fila;
+        }
+
+        return $datos;
+    }
+
     // Devuelve el usuario propietario de la reserva.
     public function usuario()
     {

@@ -63,9 +63,9 @@
           <p>Horario de atención</p>
           <h2 id="tt-hours-title">La cancha te espera. Armá el equipo.</h2>
         </div>
-        <div aria-label="Abierto de 15:00 a 23:00">
+        <div aria-label="Abierto de 16:00 a 23:00">
           <div class="tt-hours-range" aria-hidden="true">
-            <span>15:00</span><span>—</span><span>23:00</span>
+            <span>16:00</span><span>—</span><span>23:00</span>
           </div>
           <div class="tt-hours-labels"><span>Apertura</span><span>Cierre</span></div>
         </div>

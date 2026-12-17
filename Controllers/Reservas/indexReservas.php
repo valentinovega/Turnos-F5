@@ -6,6 +6,9 @@ require_once __DIR__ . '/../admin.php';
 require_once __DIR__ . '/../funciones.php';
 require_once __DIR__ . '/../../Models/Reserva.php';
 
+// Prepara el token que protege el formulario del informe mensual.
+$tokenCSRF = tokenCSRF();
+
 // Obtiene las reservas para mostrar sus relaciones en el listado.
 $reservas = Reserva::obtenerTodos();
 

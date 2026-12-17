@@ -5,6 +5,22 @@ $tituloPagina = $tituloPagina ?? 'Panel de gestión · Tercer Tiempo';
 // Rutas principales del proyecto.
 $baseProyectoUrl = '/Gestion-de-Turnos-F5-main/';
 $baseControladores = $baseProyectoUrl . 'Controllers/';
+
+// Identifica la sección actual para resaltarla en el menú.
+$rutaActual = $_SERVER['SCRIPT_NAME'] ?? '';
+$seccionActiva = '';
+
+if (strpos($rutaActual, '/Usuarios/') !== false) {
+    $seccionActiva = 'usuarios';
+} elseif (strpos($rutaActual, '/Canchas/') !== false) {
+    $seccionActiva = 'canchas';
+} elseif (strpos($rutaActual, '/Turnos/') !== false) {
+    $seccionActiva = 'turnos';
+} elseif (strpos($rutaActual, '/Reservas/') !== false) {
+    $seccionActiva = 'reservas';
+} elseif (strpos($rutaActual, '/MetodosDePago/') !== false) {
+    $seccionActiva = 'pagos';
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -27,10 +43,11 @@ $baseControladores = $baseProyectoUrl . 'Controllers/';
     <header class="barra-superior">
         <a class="marca" href="<?= escapar($baseControladores . 'index.php') ?>">Tercer Tiempo</a>
         <nav aria-label="Gestión del complejo">
-            <a href="<?= escapar($baseControladores . 'Usuarios/indexUsuarios.php') ?>">Usuarios</a>
-            <a href="<?= escapar($baseControladores . 'Canchas/indexCanchas.php') ?>">Canchas</a>
-            <a href="<?= escapar($baseControladores . 'Reservas/indexReservas.php') ?>">Reservas</a>
-            <a href="<?= escapar($baseControladores . 'MetodosDePago/indexMetodosDePago.php') ?>">Métodos de pago</a>
+            <a class="<?= $seccionActiva === 'canchas' ? 'activo' : '' ?>" <?= $seccionActiva === 'canchas' ? 'aria-current="page"' : '' ?> href="<?= escapar($baseControladores . 'Canchas/indexCanchas.php') ?>">Canchas</a>
+            <a class="<?= $seccionActiva === 'turnos' ? 'activo' : '' ?>" <?= $seccionActiva === 'turnos' ? 'aria-current="page"' : '' ?> href="<?= escapar($baseControladores . 'Turnos/indexTurnos.php') ?>">Turnos</a>
+            <a class="<?= $seccionActiva === 'reservas' ? 'activo' : '' ?>" <?= $seccionActiva === 'reservas' ? 'aria-current="page"' : '' ?> href="<?= escapar($baseControladores . 'Reservas/indexReservas.php') ?>">Reservas</a>
+            <a class="<?= $seccionActiva === 'usuarios' ? 'activo' : '' ?>" <?= $seccionActiva === 'usuarios' ? 'aria-current="page"' : '' ?> href="<?= escapar($baseControladores . 'Usuarios/indexUsuarios.php') ?>">Usuarios</a>
+            <a class="<?= $seccionActiva === 'pagos' ? 'activo' : '' ?>" <?= $seccionActiva === 'pagos' ? 'aria-current="page"' : '' ?> href="<?= escapar($baseControladores . 'MetodosDePago/indexMetodosDePago.php') ?>">Métodos de pago</a>
             <a href="<?= escapar($baseProyectoUrl . 'Views/Publicidad.php') ?>">Ver complejo</a>
         </nav>
         <div class="sesion-usuario">

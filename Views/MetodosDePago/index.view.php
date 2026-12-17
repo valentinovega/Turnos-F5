@@ -49,7 +49,7 @@ $resultado = $_GET['resultado'] ?? null;
                     <td>
                         <div class="acciones">
                             <a
-                                class="boton boton-secundario"
+                                class="boton boton-editar"
                                 href="editarMetodoDePago.php?id=<?= escapar($metodo->id_metodo_de_pago) ?>"
                             >
                                 Editar

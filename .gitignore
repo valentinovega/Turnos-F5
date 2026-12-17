@@ -1,0 +1,10 @@
+# Credenciales y configuraciones locales.
+.env
+.env.*
+!.env.example
+config/correo.local.php
+
+# Archivos generados por el sistema.
+*.log
+Thumbs.db
+desktop.ini

@@ -31,7 +31,9 @@ body {
 .marca { color: var(--texto); font-weight: 800; text-decoration: none; }
 .barra-superior nav { display: flex; flex-wrap: wrap; gap: 22px; }
 .barra-superior nav a { color: var(--texto-secundario); text-decoration: none; }
-.barra-superior nav a:hover, .barra-superior nav a:focus-visible { color: var(--texto); }
+.barra-superior nav a:hover,
+.barra-superior nav a:focus-visible { color: var(--texto); }
+.barra-superior nav a.activo { color: var(--verde); }
 .sesion-usuario { display: flex; align-items: center; gap: 12px; font-size: 12px; }
 .sesion-usuario form { margin: 0; }
 
@@ -108,10 +110,25 @@ th { color: var(--texto-secundario); font-size: 12px; text-transform: uppercase;
     text-decoration: none; cursor: pointer;
 }
 .boton-secundario { border-color: var(--linea); background: transparent; }
-.boton-peligro { border-color: var(--linea) !important; background: transparent !important; }
+.boton-editar { border-color: rgb(82 124 166); background: transparent; color: rgb(150 190 225); }
+.boton-peligro { border-color: rgb(155 75 75) !important; background: transparent !important; color: rgb(225 145 145) !important; }
 .boton:disabled, button.boton:disabled { opacity: .55; cursor: not-allowed; }
 .aviso { margin: 0 0 22px; padding: 12px 0; border-block: 1px solid var(--linea); }
 .aviso-error { color: var(--texto); border-color: var(--texto); }
+
+/* Organiza los filtros de la tabla de turnos. */
+.filtros-turnos { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; margin: 0 0 30px; }
+.filtros-turnos .campo { width: min(240px, 100%); }
+
+/* Distingue los turnos vencidos de los que todavía pueden utilizarse. */
+.turno-pasado { opacity: .55; }
+.turno-futuro { border-left: 3px solid var(--verde); }
+
+/* Diferencia visualmente el estado actual de cada reserva. */
+.estado-reserva { display: inline-block; padding: 4px 8px; border: 1px solid var(--linea); font-size: 12px; font-weight: 700; }
+.estado-confirmada { border-color: rgb(78 145 72); color: rgb(135 200 125); }
+.estado-pendiente { border-color: rgb(170 145 55); color: rgb(225 195 105); }
+.estado-cancelada { border-color: rgb(155 75 75); color: rgb(225 145 145); }
 
 /* Reorganiza navegación, tablas y botones en pantallas angostas. */
 @media (max-width: 640px) {

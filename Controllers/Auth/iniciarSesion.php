@@ -1,14 +1,17 @@
-﻿<?php
+<?php
+// Carga la seguridad de sesión y el modelo de usuarios.
 
 require_once __DIR__ . '/../seguridad.php';
 require_once __DIR__ . '/../../Models/Usuario.php';
 
+// Devuelve al formulario cuando las credenciales no son válidas.
 function volverAlLogin()
 {
     header('Location: login.php?resultado=credenciales');
     exit;
 }
 
+// Acepta únicamente formularios POST con token CSRF válido.
 if (
     $_SERVER['REQUEST_METHOD'] !== 'POST' ||
     !validarTokenCSRF($_POST['token_csrf'] ?? null)
@@ -16,6 +19,7 @@ if (
     volverAlLogin();
 }
 
+// Lee y limpia las credenciales recibidas.
 $email = trim((string) ($_POST['email'] ?? ''));
 $password = (string) ($_POST['password'] ?? '');
 
@@ -26,6 +30,7 @@ if (
     volverAlLogin();
 }
 
+// Busca la cuenta asociada al correo.
 $usuario = Usuario::obtenerPorEmail($email);
 
 if (!$usuario) {
@@ -61,4 +66,3 @@ if ($nombreRol === 'administrador') {
 
 header('Location: ../Usuarios/portalUsuario.php');
 exit;
-

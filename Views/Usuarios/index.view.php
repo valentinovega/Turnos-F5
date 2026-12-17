@@ -47,7 +47,7 @@ $mensajes = [
                 <td><?= escapar($rol ? $rol->nombre : 'Sin rol') ?></td>
                 <td>
                     <div class="acciones">
-                        <a class="boton boton-secundario" href="editarUsuario.php?id=<?= escapar($usuario->id_usuario) ?>">Editar</a>
+                        <a class="boton boton-editar" href="editarUsuario.php?id=<?= escapar($usuario->id_usuario) ?>">Editar</a>
                         <form action="eliminarUsuario.php" method="POST" onsubmit="return confirm('¿Querés eliminar esta cuenta? Sus reservas asociadas también se eliminarán.');">
                             <input type="hidden" name="id_usuario" value="<?= escapar($usuario->id_usuario) ?>">
                             <button class="boton boton-peligro" type="submit">Eliminar</button>

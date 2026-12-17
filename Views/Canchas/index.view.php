@@ -53,7 +53,7 @@ $esError = $resultado === 'error' || $resultado === 'en_uso';
                     <td><?= escapar($cancha->estado) ?></td>
                     <td>
                         <div class="acciones">
-                            <a class="boton boton-secundario" href="editarCancha.php?id=<?= escapar($cancha->id_cancha) ?>">
+                            <a class="boton boton-editar" href="editarCancha.php?id=<?= escapar($cancha->id_cancha) ?>">
                                 Editar
                             </a>
                             <form
