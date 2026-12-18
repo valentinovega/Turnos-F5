@@ -75,7 +75,7 @@ CREATE TABLE `reservas` (
   `id_turno` int(11) NOT NULL,
   `id_metodo_de_pago` int(11) NOT NULL,
   `precio` decimal(10,2) NOT NULL,
-  `estado` varchar(20) DEFAULT 'Confirmada',
+  `estado` enum('Pendiente','Confirmada','Cancelada') NOT NULL DEFAULT 'Pendiente',
   `fecha_creacion` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
